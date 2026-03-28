@@ -2,7 +2,10 @@ import sqlite3
 import os
 from datetime import datetime
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "..", "tutoring.db")
+# DATA_DIR can be set to a persistent volume path (e.g. /data on Railway)
+_data_dir = os.environ.get("DATA_DIR", os.path.join(os.path.dirname(__file__), ".."))
+os.makedirs(_data_dir, exist_ok=True)
+DB_PATH = os.path.join(_data_dir, "tutoring.db")
 
 
 def get_connection():

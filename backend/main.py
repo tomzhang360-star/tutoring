@@ -19,7 +19,9 @@ import ai_generator
 # App setup
 # ---------------------------------------------------------------------------
 BASE_DIR = Path(__file__).parent.parent
-MATERIALS_DIR = BASE_DIR / "materials"
+# DATA_DIR points to persistent storage (Railway Volume or local fallback)
+_data_dir = os.environ.get("DATA_DIR", str(BASE_DIR))
+MATERIALS_DIR = Path(_data_dir) / "materials"
 FRONTEND_DIR = BASE_DIR / "frontend"
 
 app = FastAPI(title="Teaching Materials Manager", version="1.0.0")
