@@ -167,7 +167,7 @@ Return ONLY a JSON array of topic strings, e.g. ["Topic 1", "Topic 2", ...]"""
     import json
     text = message.content[0].text.strip()
     # Extract JSON array from response
-    start = text.find("[")
+    start = text.find("]")
     end = text.rfind("]") + 1
     if start >= 0 and end > start:
         return json.loads(text[start:end])
